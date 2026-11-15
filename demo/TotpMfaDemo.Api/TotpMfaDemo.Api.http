@@ -1,0 +1,26 @@
+@TotpMfaDemo.Api_HostAddress = http://localhost:5291
+
+### Register a demo account (password must be at least 12 characters)
+POST {{TotpMfaDemo.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "local-demo-password-123"
+}
+
+### Log in (stores the authentication cookie in clients that support cookie jars)
+POST {{TotpMfaDemo.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "local-demo-password-123"
+}
+
+### Read the current user (requires the cookie from login)
+GET {{TotpMfaDemo.Api_HostAddress}}/api/auth/me
+Accept: application/json
+
+### Sign out
+POST {{TotpMfaDemo.Api_HostAddress}}/api/auth/logout
